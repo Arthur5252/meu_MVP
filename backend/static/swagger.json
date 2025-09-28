@@ -1,0 +1,140 @@
+{
+  "openapi": "3.0.2",
+  "info": {
+    "title": "API - Mini Gerenciador de Despesas",
+    "description": "API para gerenciamento de despesas e categorias com Flask + Swagger.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/categorias/": {
+      "get": {
+        "tags": ["Categorias"],
+        "summary": "Lista todas as categorias",
+        "responses": {
+          "200": { "description": "Lista de categorias" }
+        }
+      },
+      "post": {
+        "tags": ["Categorias"],
+        "summary": "Cria uma nova categoria",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nome": { "type": "string", "example": "Transporte" }
+                },
+                "required": ["nome"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Categoria criada com sucesso" },
+          "400": { "description": "Erro de validação" }
+        }
+      }
+    },
+    "/categorias/{id}": {
+      "delete": {
+        "tags": ["Categorias"],
+        "summary": "Exclui uma categoria pelo ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID da categoria",
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "204": { "description": "Categoria excluída com sucesso" },
+          "400": { "description": "Categoria vinculada a despesas" },
+          "404": { "description": "Categoria não encontrada" }
+        }
+      }
+    },
+    "/despesas/": {
+      "get": {
+        "tags": ["Despesas"],
+        "summary": "Lista todas as despesas",
+        "responses": {
+          "200": { "description": "Lista de despesas" }
+        }
+      },
+      "post": {
+        "tags": ["Despesas"],
+        "summary": "Cria uma nova despesa",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "descricao": { "type": "string", "example": "Supermercado" },
+                  "valor": { "type": "number", "example": 250.75 },
+                  "data": { "type": "string", "format": "date", "example": "2025-09-20" },
+                  "categoria_id": { "type": "integer", "nullable": true, "example": 1 }
+                },
+                "required": ["descricao", "valor", "data"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Despesa criada com sucesso" },
+          "400": { "description": "Erro de validação" }
+        }
+      }
+    },
+    "/despesas/{id}": {
+      "get": {
+        "tags": ["Despesas"],
+        "summary": "Retorna uma despesa pelo ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID da despesa",
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Despesa encontrada" },
+          "404": { "description": "Despesa não encontrada" }
+        }
+      },
+      "delete": {
+        "tags": ["Despesas"],
+        "summary": "Exclui uma despesa pelo ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID da despesa",
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "204": { "description": "Despesa excluída com sucesso" },
+          "404": { "description": "Despesa não encontrada" }
+        }
+      }
+    },
+    "/despesas/total": {
+      "get": {
+        "tags": ["Despesas"],
+        "summary": "Retorna a soma de todas as despesas",
+        "responses": {
+          "200": { "description": "Valor total das despesas" }
+        }
+      }
+    }
+  }
+}
